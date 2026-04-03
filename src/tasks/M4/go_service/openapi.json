@@ -1,0 +1,133 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Go Gin Service",
+    "version": "1.0.0",
+    "description": "Simple Go service for Lab 10."
+  },
+  "servers": [
+    {"url": "http://localhost:8080"}
+  ],
+  "paths": {
+    "/ping": {
+      "get": {
+        "summary": "Health check",
+        "responses": {
+          "200": {
+            "description": "pong",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PingResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sum": {
+      "post": {
+        "summary": "Sum a list of integers",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {"$ref": "#/components/schemas/SumRequest"}
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Sum result",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/SumResponse"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/profile/score": {
+      "post": {
+        "summary": "Calculate user score",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {"$ref": "#/components/schemas/ProfileRequest"}
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Score result",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/ProfileResponse"}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "PingResponse": {
+        "type": "object",
+        "properties": {
+          "message": {"type": "string"},
+          "time": {"type": "string", "format": "date-time"}
+        },
+        "required": ["message", "time"]
+      },
+      "SumRequest": {
+        "type": "object",
+        "properties": {
+          "numbers": {
+            "type": "array",
+            "items": {"type": "integer"}
+          }
+        },
+        "required": ["numbers"]
+      },
+      "SumResponse": {
+        "type": "object",
+        "properties": {
+          "sum": {"type": "integer"}
+        },
+        "required": ["sum"]
+      },
+      "UserInfo": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "integer"},
+          "name": {"type": "string"}
+        },
+        "required": ["id", "name"]
+      },
+      "ProfileRequest": {
+        "type": "object",
+        "properties": {
+          "user": {"$ref": "#/components/schemas/UserInfo"},
+          "scores": {
+            "type": "array",
+            "items": {"type": "number"}
+          }
+        },
+        "required": ["user", "scores"]
+      },
+      "ProfileResponse": {
+        "type": "object",
+        "properties": {
+          "user_id": {"type": "integer"},
+          "name": {"type": "string"},
+          "score": {"type": "number"}
+        },
+        "required": ["user_id", "name", "score"]
+      }
+    }
+  }
+}
