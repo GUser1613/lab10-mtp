@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Go
+bin/
+*.exe
+
+# Test cache
+.pytest_cache/
+
+# OS
+.DS_Store
+Thumbs.db
